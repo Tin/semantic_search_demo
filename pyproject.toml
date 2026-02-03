@@ -1,0 +1,47 @@
+[project]
+name = "semantic-search-demo"
+version = "0.1.0"
+description = "Movie semantic search demo using SQLite and Sentence Transformers"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "numpy>=2.4.2",
+    "scipy>=1.17.0",
+    "sentence-transformers>=5.2.2",
+    "sqlite-vec>=0.1.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=6.0.0",
+    "black>=24.0.0",
+    "ruff>=0.5.0",
+]
+
+[project.scripts]
+search = "search:main"
+insert-data = "insert_data:main"
+generate-movies = "generate_movies:generate_movies_csv"
+
+[tool.black]
+line-length = 100
+target-version = ["py314"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # Pyflakes
+    "I",    # isort
+    "C4",   # flake8-comprehensions
+    "UP",   # pyupgrade
+]
+ignore = []
+
+[tool.ruff.lint.isort]
+known-first-party = ["search", "insert_data", "generate_movies"]
